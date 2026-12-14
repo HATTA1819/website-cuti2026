@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 80" role="img" aria-label="Bank Mandiri">
+  <!-- Gold wave swoosh above the text -->
+  <path d="M 10 24
+           C 20 10, 40 10, 55 20
+           C 65 27, 75 30, 88 22
+           C 100 14, 112 10, 128 18
+           C 142 26, 158 32, 175 20
+           C 185 14, 198 10, 210 16"
+        fill="none"
+        stroke="#F7A800"
+        stroke-width="10"
+        stroke-linecap="round"
+        stroke-linejoin="round"/>
+  <!-- Navy blue "mandiri" text -->
+  <text x="10"
+        y="66"
+        font-family="'Arial Black', 'Arial', Helvetica, sans-serif"
+        font-weight="900"
+        font-size="38"
+        fill="#003087"
+        letter-spacing="-0.5">mandiri</text>
+</svg>
+
