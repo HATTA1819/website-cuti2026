@@ -25,9 +25,9 @@ class AuthTest extends TestCase
 
     public function test_superadmin_is_redirected_to_superadmin_dashboard(): void
     {
-        User::factory()->create(['email' => 'sa@bank.co.id', 'role' => 'superadmin', 'password' => bcrypt('password123')]);
+        User::factory()->create(['nip' => 'SA999', 'role' => 'superadmin', 'password' => bcrypt('password123')]);
 
-        $this->post('/login', ['login' => 'sa@bank.co.id', 'password' => 'password123'])
+        $this->post('/login', ['login' => 'SA999', 'password' => 'password123'])
             ->assertRedirect(route('admin.dashboard'));
 
         $this->assertAuthenticated();
@@ -45,9 +45,9 @@ class AuthTest extends TestCase
 
     public function test_pegawai_is_redirected_to_pegawai_dashboard(): void
     {
-        User::factory()->create(['email' => 'pegawai@bank.co.id', 'role' => 'pegawai', 'password' => bcrypt('password123')]);
+        User::factory()->create(['nip' => 'PG998', 'role' => 'pegawai', 'password' => bcrypt('password123')]);
 
-        $this->post('/login', ['login' => 'pegawai@bank.co.id', 'password' => 'password123'])
+        $this->post('/login', ['login' => 'PG998', 'password' => 'password123'])
             ->assertRedirect(route('portal.dashboard'));
 
         $this->assertAuthenticated();
@@ -55,11 +55,11 @@ class AuthTest extends TestCase
 
     public function test_login_fails_with_error_message_for_wrong_password(): void
     {
-        User::factory()->create(['email' => 'user@bank.co.id', 'password' => bcrypt('password123')]);
+        User::factory()->create(['nip' => 'PG997', 'password' => bcrypt('password123')]);
 
-        $this->from('/login')->post('/login', ['login' => 'user@bank.co.id', 'password' => 'wrong-password'])
+        $this->from('/login')->post('/login', ['login' => 'PG997', 'password' => 'wrong-password'])
             ->assertRedirect('/login')
-            ->assertSessionHasErrors(['login' => 'NIP/Email atau password yang Anda masukkan salah.']);
+            ->assertSessionHasErrors(['login' => 'NIP atau password yang Anda masukkan salah.']);
 
         $this->assertGuest();
     }
@@ -67,12 +67,12 @@ class AuthTest extends TestCase
     public function test_inactive_users_cannot_authenticate(): void
     {
         User::factory()->create([
-            'email' => 'inactive@bank.co.id',
+            'nip' => 'PG996',
             'password' => bcrypt('password123'),
             'status_aktif' => false,
         ]);
 
-        $this->post('/login', ['login' => 'inactive@bank.co.id', 'password' => 'password123'])
+        $this->post('/login', ['login' => 'PG996', 'password' => 'password123'])
             ->assertSessionHasErrors('login');
 
         $this->assertGuest();

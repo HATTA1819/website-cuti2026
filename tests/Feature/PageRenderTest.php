@@ -21,7 +21,6 @@ class PageRenderTest extends TestCase
         parent::setUp();
 
         $this->superAdmin = User::factory()->create([
-            'email' => 'superadmin@bank.co.id',
             'nip' => 'SA001',
             'role' => 'superadmin',
             'kuota_cuti' => 12,
@@ -31,7 +30,6 @@ class PageRenderTest extends TestCase
         ]);
 
         $this->admin1 = User::factory()->create([
-            'email' => 'admin1@bank.co.id',
             'nip' => 'AD001',
             'role' => 'admin1',
             'kuota_cuti' => 12,
@@ -41,7 +39,6 @@ class PageRenderTest extends TestCase
         ]);
 
         $this->pegawai = User::factory()->create([
-            'email' => 'pegawai@bank.co.id',
             'nip' => 'PG001',
             'role' => 'pegawai',
             'kuota_cuti' => 12,

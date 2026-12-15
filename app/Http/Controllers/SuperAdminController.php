@@ -38,7 +38,6 @@ class SuperAdminController extends Controller
             $query->where(function ($q) use ($search) {
                 $q->where('name', 'like', "%{$search}%")
                     ->orWhere('nip', 'like', "%{$search}%")
-                    ->orWhere('email', 'like', "%{$search}%")
                     ->orWhere('divisi', 'like', "%{$search}%");
             });
         }
@@ -60,7 +59,6 @@ class SuperAdminController extends Controller
         $validated = $request->validate([
             'nip' => ['required', 'string', 'max:50', 'unique:users,nip'],
             'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'email', 'max:255', 'unique:users,email'],
             'password' => ['required', 'string', 'min:6'],
             'role' => ['required', 'string', 'in:pegawai,admin1,superadmin'],
             'jabatan' => ['nullable', 'string', 'max:100'],
@@ -73,7 +71,6 @@ class SuperAdminController extends Controller
         User::create([
             'nip' => $validated['nip'],
             'name' => $validated['name'],
-            'email' => $validated['email'],
             'password' => Hash::make($validated['password']),
             'role' => $validated['role'],
             'jabatan' => $validated['jabatan'] ?? 'Pegawai Bank',
@@ -97,7 +94,6 @@ class SuperAdminController extends Controller
         $validated = $request->validate([
             'nip' => ['required', 'string', 'max:50', Rule::unique('users', 'nip')->ignore($user->id)],
             'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'email', 'max:255', Rule::unique('users', 'email')->ignore($user->id)],
             'role' => ['required', 'string', 'in:pegawai,admin1,superadmin'],
             'jabatan' => ['nullable', 'string', 'max:100'],
             'divisi' => ['nullable', 'string', 'max:100'],
@@ -113,7 +109,6 @@ class SuperAdminController extends Controller
 
         $user->nip = $validated['nip'];
         $user->name = $validated['name'];
-        $user->email = $validated['email'];
         $user->role = $validated['role'];
         $user->jabatan = $validated['jabatan'];
         $user->divisi = $validated['divisi'];

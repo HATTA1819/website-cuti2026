@@ -160,12 +160,6 @@
                 <div class="value">{{ $user->nip }}</div>
             </div>
         </div>
-        <div class="col-12 col-sm-6">
-            <div class="info-tile">
-                <div class="label">Email Resmi Bank</div>
-                <div class="value">{{ $user->email }}</div>
-            </div>
-        </div>
         <div class="col-6">
             <div class="info-tile">
                 <div class="label">Divisi</div>
@@ -206,12 +200,6 @@
         <div class="mb-3">
             <label class="form-label small fw-semibold text-dark">Nama Lengkap</label>
             <input type="text" name="name" class="form-control form-control-sm" value="{{ old('name', $user->name) }}" required style="border-radius: 10px; padding: 9px 12px;">
-        </div>
-
-        <div class="mb-3">
-            <label class="form-label small fw-semibold text-dark">Email</label>
-            <input type="email" class="form-control form-control-sm bg-light" value="{{ $user->email }}" readonly style="border-radius: 10px; padding: 9px 12px;">
-            <div class="form-text" style="font-size: 11px;">Email dipakai untuk login dan verifikasi. Hubungi Super Admin bila perlu diganti.</div>
         </div>
 
         <div class="mb-3">

@@ -221,7 +221,7 @@
         <div class="form-side">
             <div class="login-card">
                 <h2>Masuk ke Akun Anda</h2>
-                <p class="subtitle">Gunakan NIP atau email dan password Anda. Anda akan diarahkan otomatis sesuai peran akun.</p>
+                <p class="subtitle">Gunakan NIP dan password Anda. Anda akan diarahkan otomatis sesuai peran akun.</p>
 
                 @if($errors->any())
                     <div class="alert alert-danger border-0 py-2 px-3 small rounded-3 mb-3">
@@ -238,9 +238,9 @@
                 <form action="{{ route('login.post') }}" method="POST">
                     @csrf
                     <div class="mb-3">
-                        <label class="form-label" for="login">NIP / Email</label>
+                        <label class="form-label" for="login">NIP</label>
                         <input type="text" class="form-control" id="login" name="login"
-                               value="{{ old('login') }}" placeholder="Masukkan NIP atau email"
+                               value="{{ old('login') }}" placeholder="Masukkan NIP"
                                autocomplete="username" autocapitalize="none" required autofocus>
                     </div>
 

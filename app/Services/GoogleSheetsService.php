@@ -179,7 +179,7 @@ class GoogleSheetsService
     public function syncUsersSheet(): bool
     {
         $headers = [
-            'ID', 'NIP', 'Nama', 'Email', 'Role', 'Jabatan', 'Divisi',
+            'ID', 'NIP', 'Nama', 'Role', 'Jabatan', 'Divisi',
             'Kuota Cuti', 'Cuti Terpakai', 'Sisa Cuti', 'Status Aktif', 'Dibuat Pada', 'Diperbarui Pada',
         ];
 
@@ -191,7 +191,6 @@ class GoogleSheetsService
                 $user->id,
                 $user->nip ?? '',
                 $user->name,
-                $user->email,
                 $user->role,
                 $user->jabatan ?? '',
                 $user->divisi ?? '',

@@ -26,7 +26,6 @@ class SuperAdminUserTest extends TestCase
         $this->actingAs($superAdmin)->put("/superadmin/users/{$pegawai->id}", [
             'nip' => 'PG001',
             'name' => 'Budi Baru',
-            'email' => 'budi.baru@bank.co.id',
             'role' => 'pegawai',
             'jabatan' => 'Teller',
             'divisi' => 'Operasional',
@@ -36,7 +35,6 @@ class SuperAdminUserTest extends TestCase
 
         $pegawai->refresh();
         $this->assertSame('Budi Baru', $pegawai->name);
-        $this->assertSame('budi.baru@bank.co.id', $pegawai->email);
         $this->assertSame(12, $pegawai->sisa_cuti);
     }
 
@@ -47,12 +45,11 @@ class SuperAdminUserTest extends TestCase
         $this->actingAs($superAdmin)->post('/superadmin/users', [
             'nip' => 'PG009',
             'name' => 'Siti Baru',
-            'email' => 'siti@bank.co.id',
             'password' => 'rahasia123',
             'role' => 'pegawai',
             'kuota_cuti' => 14,
         ])->assertSessionHasNoErrors()->assertSessionHas('success');
 
-        $this->assertDatabaseHas('users', ['nip' => 'PG009', 'email' => 'siti@bank.co.id', 'sisa_cuti' => 14]);
+        $this->assertDatabaseHas('users', ['nip' => 'PG009', 'sisa_cuti' => 14]);
     }
 }

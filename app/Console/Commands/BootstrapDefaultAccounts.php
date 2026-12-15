@@ -23,7 +23,6 @@ class BootstrapDefaultAccounts extends Command
         $accounts = [
             [
                 'name' => 'Super Admin HRD',
-                'email' => 'superadmin@bank.co.id',
                 'nip' => 'SA001',
                 'role' => 'superadmin',
                 'jabatan' => 'Head of Human Capital',
@@ -32,7 +31,6 @@ class BootstrapDefaultAccounts extends Command
             ],
             [
                 'name' => 'Ahmad Fauzi (Verifikator)',
-                'email' => 'admin1@bank.co.id',
                 'nip' => 'AD001',
                 'role' => 'admin1',
                 'jabatan' => 'Supervisor Operasional & HC',
@@ -41,7 +39,6 @@ class BootstrapDefaultAccounts extends Command
             ],
             [
                 'name' => 'Budi Santoso',
-                'email' => 'pegawai1@bank.co.id',
                 'nip' => 'PG001',
                 'role' => 'pegawai',
                 'jabatan' => 'Teller Layanan Nasabah',
@@ -50,7 +47,6 @@ class BootstrapDefaultAccounts extends Command
             ],
             [
                 'name' => 'Siti Rahmawati',
-                'email' => 'pegawai2@bank.co.id',
                 'nip' => 'PG002',
                 'role' => 'pegawai',
                 'jabatan' => 'Customer Service Representative',
@@ -59,7 +55,6 @@ class BootstrapDefaultAccounts extends Command
             ],
             [
                 'name' => 'Rian Pratama',
-                'email' => 'pegawai3@bank.co.id',
                 'nip' => 'PG003',
                 'role' => 'pegawai',
                 'jabatan' => 'Back Office Settlement',

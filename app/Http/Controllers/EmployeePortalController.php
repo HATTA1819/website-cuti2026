@@ -517,7 +517,7 @@ class EmployeePortalController extends Controller
 
     /**
      * Update Informasi Profil yang Diizinkan (nama & password)
-     * Role, NIP, Email, Divisi, dan Kuota TIDAK DAPAT diubah oleh pegawai.
+     * Role, NIP, Divisi, dan Kuota TIDAK DAPAT diubah oleh pegawai.
      */
     public function updateProfile(Request $request): RedirectResponse
     {

@@ -55,7 +55,7 @@
                 <form action="{{ route('superadmin.users') }}" method="GET">
                     <input type="hidden" name="role" value="{{ $role }}">
                     <div class="input-group input-group-sm">
-                        <input type="text" name="search" class="form-control" placeholder="Cari nama, NIP, email..." value="{{ $search }}">
+                        <input type="text" name="search" class="form-control" placeholder="Cari nama, NIP..." value="{{ $search }}">
                         <button class="btn btn-outline-secondary" type="submit"><i class="bi bi-search"></i></button>
                     </div>
                 </form>
@@ -71,7 +71,7 @@
             <thead>
                 <tr>
                     <th>NIP</th>
-                    <th>Nama & Email</th>
+                    <th>Nama</th>
                     <th>Role & Hak Akses</th>
                     <th>Divisi / Jabatan</th>
                     <th>Kuota / Terpakai / Sisa</th>
@@ -87,7 +87,6 @@
                         </td>
                         <td>
                             <div class="fw-semibold text-dark">{{ $u->name }}</div>
-                            <div class="small text-muted">{{ $u->email }}</div>
                         </td>
                         <td>
                             @if($u->role === 'superadmin')
@@ -175,11 +174,6 @@
                                                     <input type="text" name="name" class="form-control form-control-sm" value="{{ $u->name }}" required>
                                                 </div>
 
-                                                <div class="mb-2">
-                                                    <label class="form-label small fw-semibold">Email Bank <span class="text-danger">*</span></label>
-                                                    <input type="email" name="email" class="form-control form-control-sm" value="{{ $u->email }}" required>
-                                                </div>
-
                                                 <div class="row g-2 mb-2">
                                                     <div class="col-6">
                                                         <label class="form-label small fw-semibold">Divisi</label>
@@ -231,7 +225,7 @@
                                             </div>
                                             <div class="modal-body">
                                                 <p class="small text-muted mb-3">
-                                                    Masukkan password baru untuk pengguna <strong>{{ $u->name }}</strong> ({{ $u->email }}).
+                                                    Masukkan password baru untuk pengguna <strong>{{ $u->name }}</strong> (NIP {{ $u->nip }}).
                                                 </p>
                                                 <div class="mb-3">
                                                     <label class="form-label small fw-semibold">Password Baru <span class="text-danger">*</span></label>
@@ -298,11 +292,6 @@
                     <div class="mb-2">
                         <label class="form-label small fw-semibold">Nama Lengkap <span class="text-danger">*</span></label>
                         <input type="text" name="name" class="form-control form-control-sm" placeholder="Nama lengkap pegawai" required>
-                    </div>
-
-                    <div class="mb-2">
-                        <label class="form-label small fw-semibold">Email Bank <span class="text-danger">*</span></label>
-                        <input type="email" name="email" class="form-control form-control-sm" placeholder="nama@bank.co.id" required>
                     </div>
 
                     <div class="mb-2">

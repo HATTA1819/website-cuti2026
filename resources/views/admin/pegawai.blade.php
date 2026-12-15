@@ -25,7 +25,7 @@
             <div class="col-12 col-md-5">
                 <div class="input-group input-group-sm">
                     <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
-                    <input type="text" name="search" class="form-control" placeholder="Cari nama, NIP, email..." value="{{ $search }}">
+                    <input type="text" name="search" class="form-control" placeholder="Cari nama, NIP..." value="{{ $search }}">
                 </div>
             </div>
 
@@ -55,7 +55,7 @@
             <thead>
                 <tr>
                     <th>NIP</th>
-                    <th>Nama & Email</th>
+                    <th>Nama</th>
                     <th>Divisi & Jabatan</th>
                     <th>Role</th>
                     <th>Kuota</th>
@@ -73,7 +73,6 @@
                         </td>
                         <td>
                             <div class="fw-semibold text-dark">{{ $emp->name }}</div>
-                            <div class="small text-muted">{{ $emp->email }}</div>
                         </td>
                         <td>
                             <div class="text-dark">{{ $emp->divisi ?? 'Operasional' }}</div>

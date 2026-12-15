@@ -27,7 +27,6 @@ class EmployeePortalTest extends TestCase
         $this->pegawai = User::factory()->create([
             'name' => 'Budi Santoso',
             'nip' => 'PG001',
-            'email' => 'budi@bank.co.id',
             'role' => 'pegawai',
             'divisi' => 'Teller Layanan Nasabah',
             'jabatan' => 'Teller',
@@ -41,7 +40,6 @@ class EmployeePortalTest extends TestCase
         $this->otherPegawai = User::factory()->create([
             'name' => 'Siti Rahmawati',
             'nip' => 'PG002',
-            'email' => 'siti@bank.co.id',
             'role' => 'pegawai',
             'divisi' => 'Customer Service',
             'jabatan' => 'CS Representative',
@@ -54,7 +52,6 @@ class EmployeePortalTest extends TestCase
         $this->admin1 = User::factory()->create([
             'name' => 'Ahmad Fauzi',
             'nip' => 'AD001',
-            'email' => 'admin1@bank.co.id',
             'role' => 'admin1',
             'status_aktif' => true,
         ]);
@@ -62,7 +59,6 @@ class EmployeePortalTest extends TestCase
         $this->superAdmin = User::factory()->create([
             'name' => 'Super Admin HRD',
             'nip' => 'SA001',
-            'email' => 'superadmin@bank.co.id',
             'role' => 'superadmin',
             'status_aktif' => true,
         ]);
@@ -101,8 +97,7 @@ class EmployeePortalTest extends TestCase
         $this->actingAs($this->pegawai)->get('/portal/profil')
             ->assertStatus(200)
             ->assertSee('Informasi Akun Pegawai')
-            ->assertSee($this->pegawai->nip)
-            ->assertSee($this->pegawai->email);
+            ->assertSee($this->pegawai->nip);
     }
 
     public function test_pegawai_is_strictly_forbidden_from_admin_and_superadmin_pages(): void
@@ -297,15 +292,14 @@ class EmployeePortalTest extends TestCase
             'name' => 'Budi Santoso S.E.',
             'role' => 'superadmin', // Attempted forgery
             'kuota_cuti' => 30,      // Attempted forgery
-            'email' => 'palsu@example.com', // Attempted forgery
+            'nip' => 'PG999',        // Attempted forgery
         ]);
 
         $response->assertSessionHas('success');
 
-        $originalEmail = $this->pegawai->email;
         $this->pegawai->refresh();
         $this->assertEquals('Budi Santoso S.E.', $this->pegawai->name);
-        $this->assertEquals($originalEmail, $this->pegawai->email);
+        $this->assertEquals('PG001', $this->pegawai->nip);
         // Ensure role and quota were NOT modified
         $this->assertEquals('pegawai', $this->pegawai->role);
         $this->assertEquals(12, $this->pegawai->kuota_cuti);

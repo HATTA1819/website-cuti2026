@@ -19,7 +19,6 @@ class GoogleSheetsSyncTest extends TestCase
         $user = User::factory()->create([
             'name' => 'Budi Bank',
             'nip' => 'PG001',
-            'email' => 'budi@bank.co.id',
             'role' => 'pegawai',
             'divisi' => 'Teller',
             'kuota_cuti' => 12,

@@ -23,7 +23,6 @@ class LeaveRequestTest extends TestCase
         $this->pegawai1 = User::factory()->create([
             'name' => 'Pegawai Satu',
             'nip' => 'PG001',
-            'email' => 'pegawai1@bank.co.id',
             'role' => 'pegawai',
             'kuota_cuti' => 12,
             'cuti_terpakai' => 0,
@@ -34,7 +33,6 @@ class LeaveRequestTest extends TestCase
         $this->pegawai2 = User::factory()->create([
             'name' => 'Pegawai Dua',
             'nip' => 'PG002',
-            'email' => 'pegawai2@bank.co.id',
             'role' => 'pegawai',
             'kuota_cuti' => 12,
             'cuti_terpakai' => 0,

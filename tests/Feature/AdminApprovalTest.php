@@ -26,14 +26,14 @@ class AdminApprovalTest extends TestCase
 
         $this->superAdmin = User::factory()->create([
             'name' => 'Super Admin HRD',
-            'email' => 'superadmin@bank.co.id',
+            'nip' => 'SA001',
             'role' => 'superadmin',
             'status_aktif' => true,
         ]);
 
         $this->admin1 = User::factory()->create([
             'name' => 'Ahmad Fauzi',
-            'email' => 'admin1@bank.co.id',
+            'nip' => 'AD001',
             'role' => 'admin1',
             'status_aktif' => true,
         ]);
@@ -41,7 +41,6 @@ class AdminApprovalTest extends TestCase
         $this->pegawai1 = User::factory()->create([
             'name' => 'Budi Santoso',
             'nip' => 'PG001',
-            'email' => 'pegawai1@bank.co.id',
             'role' => 'pegawai',
             'kuota_cuti' => 12,
             'cuti_terpakai' => 0,
@@ -52,7 +51,6 @@ class AdminApprovalTest extends TestCase
         $this->pegawai2 = User::factory()->create([
             'name' => 'Siti Rahmawati',
             'nip' => 'PG002',
-            'email' => 'pegawai2@bank.co.id',
             'role' => 'pegawai',
             'kuota_cuti' => 12,
             'cuti_terpakai' => 0,

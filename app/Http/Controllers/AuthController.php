@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
 
 /**
- * Login terpadu: Halaman Login → Input NIP/Email & Password → Validasi Login
+ * Login terpadu: Halaman Login → Input NIP & Password → Validasi Login
  * → (gagal) Pesan Kesalahan | (berhasil) diarahkan sesuai Role Pengguna.
  */
 class AuthController extends Controller
@@ -30,19 +30,18 @@ class AuthController extends Controller
             'password' => ['required', 'string'],
         ]);
 
-        $fieldType = filter_var($validated['login'], FILTER_VALIDATE_EMAIL) ? 'email' : 'nip';
         $credentials = [
-            $fieldType => $validated['login'],
+            'nip' => $validated['login'],
             'password' => $validated['password'],
         ];
 
         // Validasi Login: password dicocokkan dengan hash bcrypt di database
         if (! Auth::validate($credentials)) {
-            return $this->loginFailed('NIP/Email atau password yang Anda masukkan salah.');
+            return $this->loginFailed('NIP atau password yang Anda masukkan salah.');
         }
 
         /** @var User $user */
-        $user = User::where($fieldType, $validated['login'])->firstOrFail();
+        $user = User::where('nip', $validated['login'])->firstOrFail();
 
         if (! $user->status_aktif) {
             return $this->loginFailed('Akun Anda dinonaktifkan oleh Human Capital. Silakan hubungi Super Admin.');

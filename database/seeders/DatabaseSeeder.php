@@ -17,10 +17,9 @@ class DatabaseSeeder extends Seeder
     {
         // 1. Super Admin
         $superAdmin = User::updateOrCreate(
-            ['email' => 'superadmin@bank.co.id'],
+            ['nip' => 'SA001'],
             [
                 'name' => 'Super Admin HRD',
-                'nip' => 'SA001',
                 'password' => Hash::make('password'),
                 'role' => 'superadmin',
                 'jabatan' => 'Head of Human Capital',
@@ -35,10 +34,9 @@ class DatabaseSeeder extends Seeder
 
         // 2. Admin 1 (Verifikator)
         $admin1 = User::updateOrCreate(
-            ['email' => 'admin1@bank.co.id'],
+            ['nip' => 'AD001'],
             [
                 'name' => 'Ahmad Fauzi (Verifikator)',
-                'nip' => 'AD001',
                 'password' => Hash::make('password'),
                 'role' => 'admin1',
                 'jabatan' => 'Supervisor Operasional & HC',
@@ -53,10 +51,9 @@ class DatabaseSeeder extends Seeder
 
         // 3. Pegawai 1
         $pegawai1 = User::updateOrCreate(
-            ['email' => 'pegawai1@bank.co.id'],
+            ['nip' => 'PG001'],
             [
                 'name' => 'Budi Santoso',
-                'nip' => 'PG001',
                 'password' => Hash::make('password'),
                 'role' => 'pegawai',
                 'jabatan' => 'Teller Layanan Nasabah',
@@ -71,10 +68,9 @@ class DatabaseSeeder extends Seeder
 
         // 4. Pegawai 2
         $pegawai2 = User::updateOrCreate(
-            ['email' => 'pegawai2@bank.co.id'],
+            ['nip' => 'PG002'],
             [
                 'name' => 'Siti Rahmawati',
-                'nip' => 'PG002',
                 'password' => Hash::make('password'),
                 'role' => 'pegawai',
                 'jabatan' => 'Customer Service Representative',
@@ -89,10 +85,9 @@ class DatabaseSeeder extends Seeder
 
         // 5. Pegawai 3
         $pegawai3 = User::updateOrCreate(
-            ['email' => 'pegawai3@bank.co.id'],
+            ['nip' => 'PG003'],
             [
                 'name' => 'Rian Pratama',
-                'nip' => 'PG003',
                 'password' => Hash::make('password'),
                 'role' => 'pegawai',
                 'jabatan' => 'Back Office Settlement',
