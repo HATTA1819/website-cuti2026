@@ -21,8 +21,12 @@ class SystemController extends Controller
             abort(404);
         }
 
-        Artisan::call('app:bootstrap-default-accounts');
+        Artisan::call('migrate', ['--force' => true]);
+        $output = Artisan::output();
 
-        return response(Artisan::output(), 200)->header('Content-Type', 'text/plain');
+        Artisan::call('app:bootstrap-default-accounts');
+        $output .= Artisan::output();
+
+        return response($output, 200)->header('Content-Type', 'text/plain');
     }
 }

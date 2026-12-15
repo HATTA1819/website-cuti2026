@@ -12,7 +12,9 @@ use Illuminate\Support\Facades\Route;
 // ============================================================
 // 0. BOOTSTRAP (jalur cadangan isi akun demo awal tanpa terminal/SSH)
 // ============================================================
-Route::get('/system/bootstrap/{token}', [SystemController::class, 'bootstrapAdmin'])->name('system.bootstrap');
+Route::get('/system/bootstrap/{token}', [SystemController::class, 'bootstrapAdmin'])
+    ->withoutMiddleware('web')
+    ->name('system.bootstrap');
 
 // ============================================================
 // 1. GUEST ROUTES (Login terpadu untuk Super Admin, Admin, Pegawai)
