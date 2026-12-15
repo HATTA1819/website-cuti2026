@@ -160,6 +160,138 @@ class SuperAdminController extends Controller
         return back()->with('success', "Password untuk akun {$user->name} berhasil direset.");
     }
 
+    /**
+     * Impor akun pegawai massal dari file CSV (kolom: NIP, Role, Nama, Password, Divisi, Kuota Cuti).
+     */
+    public function importUsers(Request $request, GoogleSheetsService $sheetsService): RedirectResponse
+    {
+        $request->validate([
+            'file' => ['required', 'file', 'mimes:csv,txt'],
+        ]);
+
+        $handle = fopen($request->file('file')->getRealPath(), 'r');
+        $header = fgetcsv($handle);
+
+        if (! $header) {
+            fclose($handle);
+
+            return back()->with('error', 'File CSV kosong atau tidak terbaca.');
+        }
+
+        // Buang BOM UTF-8 bila ada pada kolom pertama
+        $header[0] = preg_replace('/^\x{FEFF}/u', '', (string) $header[0]);
+
+        $columnMap = [
+            'nip' => 'nip',
+            'role' => 'role',
+            'nama' => 'name',
+            'name' => 'name',
+            'password' => 'password',
+            'divisi' => 'divisi',
+            'kuotacuti' => 'kuota_cuti',
+        ];
+
+        $fields = [];
+        foreach ($header as $column) {
+            $normalized = str_replace([' ', '_'], '', strtolower(trim((string) $column)));
+            $fields[] = $columnMap[$normalized] ?? null;
+        }
+
+        $created = 0;
+        $errors = [];
+        $rowNumber = 1;
+
+        while (($row = fgetcsv($handle)) !== false) {
+            $rowNumber++;
+
+            if (count(array_filter($row, fn ($v) => $v !== null && $v !== '')) === 0) {
+                continue;
+            }
+
+            $data = [];
+            foreach ($fields as $index => $field) {
+                if ($field) {
+                    $data[$field] = trim((string) ($row[$index] ?? ''));
+                }
+            }
+
+            $nip = $data['nip'] ?? '';
+            $name = $data['name'] ?? '';
+            $role = $data['role'] ?? 'pegawai';
+            $password = $data['password'] ?? '';
+            $kuotaCuti = is_numeric($data['kuota_cuti'] ?? null) ? (int) $data['kuota_cuti'] : 14;
+
+            if ($nip === '' || $name === '') {
+                $errors[] = "Baris {$rowNumber}: NIP dan Nama wajib diisi.";
+
+                continue;
+            }
+
+            if (! in_array($role, ['pegawai', 'admin1', 'superadmin'], true)) {
+                $errors[] = "Baris {$rowNumber} ({$nip}): Role '{$role}' tidak valid.";
+
+                continue;
+            }
+
+            if (User::where('nip', $nip)->exists()) {
+                $errors[] = "Baris {$rowNumber} ({$nip}): NIP sudah terdaftar, dilewati.";
+
+                continue;
+            }
+
+            if (strlen($password) < 6) {
+                $errors[] = "Baris {$rowNumber} ({$nip}): Password minimal 6 karakter.";
+
+                continue;
+            }
+
+            User::create([
+                'nip' => $nip,
+                'name' => $name,
+                'password' => Hash::make($password),
+                'role' => $role,
+                'divisi' => $data['divisi'] ?: null,
+                'kuota_cuti' => $kuotaCuti,
+                'cuti_terpakai' => 0,
+                'sisa_cuti' => $kuotaCuti,
+                'status_aktif' => true,
+            ]);
+
+            $created++;
+        }
+
+        fclose($handle);
+
+        if ($created > 0) {
+            $sheetsService->syncUsersSheet();
+        }
+
+        return back()
+            ->with('success', "Impor selesai: {$created} akun berhasil dibuat.")
+            ->with('import_errors', $errors);
+    }
+
+    /**
+     * Unduh contoh template CSV untuk impor akun pegawai massal.
+     */
+    public function downloadImportTemplate(): StreamedResponse
+    {
+        $headers = [
+            'Content-Type' => 'text/csv; charset=UTF-8',
+            'Content-Disposition' => 'attachment; filename="Template_Import_Pegawai.csv"',
+        ];
+
+        return response()->stream(function () {
+            $handle = fopen('php://output', 'w');
+            fprintf($handle, chr(0xEF).chr(0xBB).chr(0xBF));
+
+            fputcsv($handle, ['NIP', 'Role', 'Nama', 'Password', 'Divisi', 'Kuota Cuti']);
+            fputcsv($handle, ['PG100', 'pegawai', 'Contoh Nama Pegawai', 'password', 'Pelayanan Nasabah', '14']);
+
+            fclose($handle);
+        }, 200, $headers);
+    }
+
     // ==========================================
     // 2. LAPORAN CUTI
     // ==========================================

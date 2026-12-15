@@ -84,6 +84,8 @@ Route::middleware('auth')->group(function () {
         Route::put('/superadmin/users/{id}', [SuperAdminController::class, 'updateUser'])->name('superadmin.users.update');
         Route::delete('/superadmin/users/{id}', [SuperAdminController::class, 'deleteUser'])->name('superadmin.users.delete');
         Route::post('/superadmin/users/{id}/reset-password', [SuperAdminController::class, 'resetPassword'])->name('superadmin.users.reset_password');
+        Route::post('/superadmin/users/import', [SuperAdminController::class, 'importUsers'])->name('superadmin.users.import');
+        Route::get('/superadmin/users/import/template', [SuperAdminController::class, 'downloadImportTemplate'])->name('superadmin.users.import_template');
 
         Route::get('/superadmin/laporan', [SuperAdminController::class, 'reports'])->name('superadmin.laporan');
         Route::get('/superadmin/laporan/export-pdf', [SuperAdminController::class, 'exportReportPdf'])->name('superadmin.laporan.pdf');

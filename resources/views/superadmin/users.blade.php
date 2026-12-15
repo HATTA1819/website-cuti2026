@@ -10,11 +10,47 @@
             Kelola hak akses pengguna internal bank: Super Admin, Admin 1 (Verifikator), dan Pegawai.
         </p>
     </div>
-    <div>
+    <div class="d-flex gap-2">
+        <button type="button" class="btn btn-outline-secondary d-flex align-items-center gap-2" data-bs-toggle="modal" data-bs-target="#importUserModal">
+            <i class="bi bi-upload"></i>
+            <span>Impor CSV</span>
+        </button>
         <button type="button" class="btn btn-bank-primary d-flex align-items-center gap-2" data-bs-toggle="modal" data-bs-target="#addUserModal">
             <i class="bi bi-person-plus-fill"></i>
             <span>Tambah Akun Baru</span>
         </button>
+    </div>
+</div>
+
+<!-- Modal Impor Akun Pegawai (CSV) -->
+<div class="modal fade text-start" id="importUserModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow">
+            <form action="{{ route('superadmin.users.import') }}" method="POST" enctype="multipart/form-data">
+                @csrf
+                <div class="modal-header">
+                    <h6 class="modal-title fw-bold">Impor Akun Pegawai dari CSV</h6>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="small text-muted mb-3">
+                        Kolom yang dibutuhkan: <strong>NIP, Role, Nama, Password, Divisi, Kuota Cuti</strong>.
+                        Role harus salah satu dari: pegawai, admin1, superadmin. NIP yang sudah terdaftar akan dilewati.
+                    </p>
+                    <a href="{{ route('superadmin.users.import_template') }}" class="small mb-3 d-inline-block">
+                        <i class="bi bi-download"></i> Unduh contoh template CSV
+                    </a>
+                    <div class="mb-2">
+                        <label class="form-label small fw-semibold">File CSV <span class="text-danger">*</span></label>
+                        <input type="file" name="file" class="form-control form-control-sm" accept=".csv,text/csv" required>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-sm btn-light" data-bs-dismiss="modal">Batal</button>
+                    <button type="submit" class="btn btn-sm btn-bank-primary">Impor Sekarang</button>
+                </div>
+            </form>
+        </div>
     </div>
 </div>
 

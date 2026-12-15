@@ -601,6 +601,21 @@
                 </div>
             @endif
 
+            @if(session('import_errors') && count(session('import_errors')) > 0)
+                <div class="alert alert-warning alert-dismissible fade show border-0 shadow-sm mb-4" role="alert">
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                        <i class="bi bi-exclamation-triangle-fill fs-5"></i>
+                        <strong>Baris yang dilewati saat impor:</strong>
+                    </div>
+                    <ul class="small mb-0 ps-4">
+                        @foreach(session('import_errors') as $importError)
+                            <li>{{ $importError }}</li>
+                        @endforeach
+                    </ul>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            @endif
+
             @if($errors->any())
                 <div class="alert alert-danger alert-dismissible fade show border-0 shadow-sm mb-4" role="alert">
                     <div class="d-flex align-items-center gap-2 mb-1">
