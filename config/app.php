@@ -123,4 +123,18 @@ return [
         'store' => env('APP_MAINTENANCE_STORE', 'database'),
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Bootstrap Token
+    |--------------------------------------------------------------------------
+    |
+    | Token rahasia untuk mengakses /system/bootstrap/{token}, yang membuat
+    | akun demo awal (Super Admin, Admin 1, Pegawai) hanya jika tabel users
+    | masih kosong. Dipakai saat hosting tidak menyediakan akses terminal.
+    | Kosongkan (jangan diisi) untuk menonaktifkan route ini sepenuhnya.
+    |
+    */
+
+    'bootstrap_token' => env('BOOTSTRAP_TOKEN'),
+
 ];

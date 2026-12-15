@@ -6,7 +6,13 @@ use App\Http\Controllers\CalendarController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\EmployeePortalController;
 use App\Http\Controllers\SuperAdminController;
+use App\Http\Controllers\SystemController;
 use Illuminate\Support\Facades\Route;
+
+// ============================================================
+// 0. BOOTSTRAP (jalur cadangan isi akun demo awal tanpa terminal/SSH)
+// ============================================================
+Route::get('/system/bootstrap/{token}', [SystemController::class, 'bootstrapAdmin'])->name('system.bootstrap');
 
 // ============================================================
 // 1. GUEST ROUTES (Login terpadu untuk Super Admin, Admin, Pegawai)

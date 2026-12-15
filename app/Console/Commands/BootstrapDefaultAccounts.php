@@ -1,20 +1,23 @@
 <?php
 
+namespace App\Console\Commands;
+
 use App\Models\User;
-use Illuminate\Database\Migrations\Migration;
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
+use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Hash;
 
-return new class extends Migration
+#[Signature('app:bootstrap-default-accounts')]
+#[Description('Buat akun demo awal (Super Admin, Admin 1, Pegawai) hanya jika tabel users masih kosong')]
+class BootstrapDefaultAccounts extends Command
 {
-    /**
-     * Buat akun demo awal (Super Admin, Admin 1, Pegawai) hanya jika tabel users
-     * masih kosong, supaya deploy pertama di server baru punya akun untuk login
-     * tanpa perlu akses terminal/seeder manual.
-     */
-    public function up(): void
+    public function handle(): int
     {
         if (User::count() > 0) {
-            return;
+            $this->info('Tabel users sudah berisi data, tidak ada akun yang dibuat.');
+
+            return self::SUCCESS;
         }
 
         $accounts = [
@@ -73,14 +76,12 @@ return new class extends Migration
                 'sisa_cuti' => 14,
                 'status_aktif' => true,
             ]);
-        }
-    }
 
-    /**
-     * Reverse the migrations.
-     */
-    public function down(): void
-    {
-        User::whereIn('nip', ['SA001', 'AD001', 'PG001', 'PG002', 'PG003'])->delete();
+            $this->info("Akun dibuat: {$account['nip']} ({$account['name']})");
+        }
+
+        $this->info('Selesai. Password default untuk semua akun: password. Segera ganti setelah login pertama.');
+
+        return self::SUCCESS;
     }
-};
+}
