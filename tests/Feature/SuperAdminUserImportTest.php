@@ -39,6 +39,22 @@ class SuperAdminUserImportTest extends TestCase
         $this->assertDatabaseHas('users', ['nip' => 'PG501', 'name' => 'Pegawai Impor Dua', 'role' => 'admin1', 'jabatan' => 'Supervisor', 'kuota_cuti' => 12]);
     }
 
+    public function test_import_accepts_role_regardless_of_case(): void
+    {
+        $csv = "NIP,Role,Nama,Password,Divisi,Jabatan,Kuota Cuti\n"
+            ."PG700,Pegawai,Pegawai Huruf Besar,password123,Operasional,Teller,14\n"
+            ."PG701,ADMIN1,Admin Huruf Besar,password123,Operasional,Supervisor,12\n";
+
+        $file = UploadedFile::fake()->createWithContent('pegawai.csv', $csv);
+
+        $this->actingAs($this->superAdmin)
+            ->post(route('superadmin.users.import'), ['file' => $file])
+            ->assertSessionHas('success', 'Impor selesai: 2 akun berhasil dibuat.');
+
+        $this->assertDatabaseHas('users', ['nip' => 'PG700', 'role' => 'pegawai']);
+        $this->assertDatabaseHas('users', ['nip' => 'PG701', 'role' => 'admin1']);
+    }
+
     public function test_import_skips_duplicate_nip_and_invalid_rows_but_keeps_valid_ones(): void
     {
         User::factory()->create(['nip' => 'PG600']);

@@ -222,7 +222,7 @@ class SuperAdminController extends Controller
 
             $nip = $data['nip'] ?? '';
             $name = $data['name'] ?? '';
-            $role = $data['role'] ?? 'pegawai';
+            $role = strtolower(trim($data['role'] ?? 'pegawai')) ?: 'pegawai';
             $password = $data['password'] ?? '';
             $kuotaCuti = is_numeric($data['kuota_cuti'] ?? null) ? (int) $data['kuota_cuti'] : 14;
 
