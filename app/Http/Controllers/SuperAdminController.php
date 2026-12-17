@@ -205,6 +205,9 @@ class SuperAdminController extends Controller
         $errors = [];
         $rowNumber = 1;
         $hashedPasswords = [];
+        $rowsToInsert = [];
+        $seenNips = User::pluck('nip')->flip()->all();
+        $now = now();
 
         while (($row = fgetcsv($handle)) !== false) {
             $rowNumber++;
@@ -238,7 +241,7 @@ class SuperAdminController extends Controller
                 continue;
             }
 
-            if (User::where('nip', $nip)->exists()) {
+            if (isset($seenNips[$nip])) {
                 $errors[] = "Baris {$rowNumber} ({$nip}): NIP sudah terdaftar, dilewati.";
 
                 continue;
@@ -251,8 +254,9 @@ class SuperAdminController extends Controller
             }
 
             $hashedPasswords[$password] ??= Hash::make($password);
+            $seenNips[$nip] = true;
 
-            User::create([
+            $rowsToInsert[] = [
                 'nip' => $nip,
                 'name' => $name,
                 'password' => $hashedPasswords[$password],
@@ -263,12 +267,18 @@ class SuperAdminController extends Controller
                 'cuti_terpakai' => 0,
                 'sisa_cuti' => $kuotaCuti,
                 'status_aktif' => true,
-            ]);
+                'created_at' => $now,
+                'updated_at' => $now,
+            ];
 
             $created++;
         }
 
         fclose($handle);
+
+        foreach (array_chunk($rowsToInsert, 200) as $chunk) {
+            User::insert($chunk);
+        }
 
         if ($created > 0) {
             $sheetsService->syncUsersSheet();
