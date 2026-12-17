@@ -82,7 +82,7 @@
                             @if($emp->role === 'superadmin')
                                 <span class="badge bg-warning text-dark border">Super Admin</span>
                             @elseif($emp->role === 'admin1')
-                                <span class="badge bg-info text-dark border">Admin 1</span>
+                                <span class="badge bg-info text-dark border">Admin</span>
                             @else
                                 <span class="badge bg-light text-secondary border">Pegawai</span>
                             @endif

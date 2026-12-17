@@ -7,7 +7,7 @@
     <div>
         <h3 class="fw-bold mb-1" style="color: #0f172a; font-size: 22px;">Manajemen Akun & Role</h3>
         <p class="text-muted mb-0" style="font-size: 13.5px;">
-            Kelola hak akses pengguna internal bank: Super Admin, Admin 1 (Verifikator), dan Pegawai.
+            Kelola hak akses pengguna internal bank: Super Admin, Admin (Verifikator), dan Pegawai.
         </p>
     </div>
     <div class="d-flex gap-2">
@@ -75,7 +75,7 @@
                     <li class="nav-item">
                         <a class="nav-link py-1 px-3 small {{ $role === 'admin1' ? 'active bg-info text-dark fw-bold' : 'text-dark' }}" 
                            href="{{ route('superadmin.users', ['role' => 'admin1', 'search' => $search]) }}">
-                            Admin 1 <span class="badge bg-dark ms-1">{{ $roleCounts['admin1'] }}</span>
+                            Admin <span class="badge bg-dark ms-1">{{ $roleCounts['admin1'] }}</span>
                         </a>
                     </li>
                     <li class="nav-item">
@@ -133,7 +133,7 @@
                             @if($u->role === 'superadmin')
                                 <span class="badge bg-warning text-dark border"><i class="bi bi-shield-fill-check me-1"></i>Super Admin</span>
                             @elseif($u->role === 'admin1')
-                                <span class="badge bg-info text-dark border"><i class="bi bi-person-check-fill me-1"></i>Admin 1</span>
+                                <span class="badge bg-info text-dark border"><i class="bi bi-person-check-fill me-1"></i>Admin</span>
                             @else
                                 <span class="badge bg-light text-secondary border"><i class="bi bi-person me-1"></i>Pegawai</span>
                             @endif
@@ -204,7 +204,7 @@
                                                         <label class="form-label small fw-semibold">Role / Hak Akses <span class="text-danger">*</span></label>
                                                         <select name="role" class="form-select form-select-sm" required>
                                                             <option value="pegawai" {{ $u->role === 'pegawai' ? 'selected' : '' }}>Pegawai</option>
-                                                            <option value="admin1" {{ $u->role === 'admin1' ? 'selected' : '' }}>Admin 1 (Verifikator)</option>
+                                                            <option value="admin1" {{ $u->role === 'admin1' ? 'selected' : '' }}>Admin (Verifikator)</option>
                                                             <option value="superadmin" {{ $u->role === 'superadmin' ? 'selected' : '' }}>Super Admin</option>
                                                         </select>
                                                     </div>
@@ -324,7 +324,7 @@
                             <label class="form-label small fw-semibold">Role <span class="text-danger">*</span></label>
                             <select name="role" class="form-select form-select-sm" required>
                                 <option value="pegawai" selected>Pegawai</option>
-                                <option value="admin1">Admin 1 (Verifikator)</option>
+                                <option value="admin1">Admin (Verifikator)</option>
                                 <option value="superadmin">Super Admin</option>
                             </select>
                         </div>
