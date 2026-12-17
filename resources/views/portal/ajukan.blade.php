@@ -338,6 +338,9 @@
                            value="{{ old('tanggal_selesai', $endDate) }}" min="{{ now()->toDateString() }}" required>
                 </div>
             </div>
+            <p class="text-muted mt-1 mb-0" style="font-size: 11.5px;">
+                <i class="bi bi-info-circle me-1"></i>Tanggal merah (hari libur nasional) tidak bisa dipilih sebagai tanggal mulai/selesai.
+            </p>
 
             <div id="calcDaysDisplay" class="days-info text-muted">
                 Pilih tanggal mulai & selesai untuk menghitung hari kerja.
@@ -485,6 +488,19 @@
         const toIso = (dt) => `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
         const isWorkDay = (dt) => dt.getDay() !== 0 && dt.getDay() !== 6 && !hariLibur[toIso(dt)];
         const fmt = (dt) => dt.toLocaleDateString('id-ID', { day: 'numeric', month: 'short' });
+
+        // Tanggal merah tidak boleh dipilih sebagai tanggal mulai/selesai (boleh ada di tengah rentang).
+        function rejectIfHoliday(input, label) {
+            const iso = input.value;
+            if (!iso || !hariLibur[iso]) return false;
+
+            const nama = hariLibur[iso];
+            input.value = '';
+            display.className = 'days-info text-danger';
+            display.innerHTML = `<i class="bi bi-exclamation-circle me-1"></i> Tanggal ${label} tidak boleh tanggal merah: <strong>${fmt(parseIso(iso))} (${nama})</strong>. Silakan pilih tanggal lain.`;
+
+            return true;
+        }
 
         function nthWorkDayFrom(startIso, n) {
             const cur = parseIso(startIso);
@@ -649,6 +665,8 @@
         form.querySelectorAll('input[name="jenis_absen"]').forEach(r => r.addEventListener('change', onAbsenChange));
 
         inputStart.addEventListener('change', function () {
+            if (rejectIfHoliday(this, 'mulai')) return;
+
             inputEnd.min = this.value;
             if (absenValue() === BLOCK_LEAVE) {
                 inputEnd.value = this.value ? (nthWorkDayFrom(this.value, BLOCK_LEAVE_HARI) || '') : '';
@@ -657,7 +675,11 @@
             }
             calculateWorkDays();
         });
-        inputEnd.addEventListener('change', calculateWorkDays);
+        inputEnd.addEventListener('change', function () {
+            if (rejectIfHoliday(this, 'selesai')) return;
+
+            calculateWorkDays();
+        });
 
         // Pulihkan tampilan setelah validasi gagal (old input)
         if (checked('jenis_absen')) {

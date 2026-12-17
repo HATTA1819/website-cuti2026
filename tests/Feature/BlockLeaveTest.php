@@ -110,7 +110,16 @@ class BlockLeaveTest extends TestCase
 
     public function test_block_leave_cannot_end_on_tanggal_merah(): void
     {
-        $this->ajukan('Block Leave', '2026-12-21', '2026-12-25')->assertSessionHasErrors('tanggal_mulai');
+        // 25 Des (Hari Raya Natal) sendiri tidak boleh dipilih sebagai tanggal selesai.
+        $this->ajukan('Block Leave', '2026-12-21', '2026-12-25')->assertSessionHasErrors('tanggal_selesai');
+    }
+
+    public function test_cannot_start_on_tanggal_merah(): void
+    {
+        // 25 Des (Hari Raya Natal) sendiri tidak boleh dipilih sebagai tanggal mulai.
+        $this->ajukan('Block Leave', '2026-12-25', '2026-12-31')->assertSessionHasErrors('tanggal_mulai');
+
+        $this->assertDatabaseMissing('leave_requests', ['user_id' => $this->pegawai->id]);
     }
 
     public function test_block_leave_only_once_per_year(): void

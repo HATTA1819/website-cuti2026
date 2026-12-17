@@ -225,8 +225,16 @@ class EmployeePortalController extends Controller
             'jenis_pengajuan' => ['required', 'string', Rule::in(JenisAbsen::jenisList())],
             'kategori' => ['required', 'string', Rule::in(JenisAbsen::kategoriList((string) $request->input('jenis_pengajuan')))],
             'jenis_absen' => ['required', 'string', Rule::in(JenisAbsen::absenList((string) $request->input('jenis_pengajuan'), (string) $request->input('kategori')))],
-            'tanggal_mulai' => ['required', 'date', 'after_or_equal:today'],
-            'tanggal_selesai' => ['required', 'date', 'after_or_equal:tanggal_mulai'],
+            'tanggal_mulai' => ['required', 'date', 'after_or_equal:today', function ($attribute, $value, $fail) {
+                if (HariLibur::isHoliday(Carbon::parse($value))) {
+                    $fail('Tanggal mulai tidak boleh jatuh pada tanggal merah ('.HariLibur::all()[Carbon::parse($value)->format('Y-m-d')].').');
+                }
+            }],
+            'tanggal_selesai' => ['required', 'date', 'after_or_equal:tanggal_mulai', function ($attribute, $value, $fail) {
+                if (HariLibur::isHoliday(Carbon::parse($value))) {
+                    $fail('Tanggal selesai tidak boleh jatuh pada tanggal merah ('.HariLibur::all()[Carbon::parse($value)->format('Y-m-d')].').');
+                }
+            }],
             'alasan' => ['required', 'string', 'min:5', 'max:1000'],
             'keterangan_tambahan' => ['nullable', 'string', 'max:255'],
 
