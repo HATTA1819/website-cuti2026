@@ -198,9 +198,13 @@ class SuperAdminController extends Controller
             $fields[] = $columnMap[$normalized] ?? null;
         }
 
+        // Hindari set_time_limit menghentikan impor massal di tengah jalan.
+        set_time_limit(120);
+
         $created = 0;
         $errors = [];
         $rowNumber = 1;
+        $hashedPasswords = [];
 
         while (($row = fgetcsv($handle)) !== false) {
             $rowNumber++;
@@ -246,10 +250,12 @@ class SuperAdminController extends Controller
                 continue;
             }
 
+            $hashedPasswords[$password] ??= Hash::make($password);
+
             User::create([
                 'nip' => $nip,
                 'name' => $name,
-                'password' => Hash::make($password),
+                'password' => $hashedPasswords[$password],
                 'role' => $role,
                 'divisi' => $data['divisi'] ?: null,
                 'jabatan' => $data['jabatan'] ?: null,
