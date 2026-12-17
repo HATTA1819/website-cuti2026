@@ -230,9 +230,25 @@ class EmployeePortalController extends Controller
                     $fail('Tanggal mulai tidak boleh jatuh pada tanggal merah ('.HariLibur::all()[Carbon::parse($value)->format('Y-m-d')].').');
                 }
             }],
-            'tanggal_selesai' => ['required', 'date', 'after_or_equal:tanggal_mulai', function ($attribute, $value, $fail) {
-                if (HariLibur::isHoliday(Carbon::parse($value))) {
-                    $fail('Tanggal selesai tidak boleh jatuh pada tanggal merah ('.HariLibur::all()[Carbon::parse($value)->format('Y-m-d')].').');
+            'tanggal_selesai' => ['required', 'date', 'after_or_equal:tanggal_mulai', function ($attribute, $value, $fail) use ($request) {
+                $mulai = $request->input('tanggal_mulai');
+                if (! $mulai || ! strtotime($mulai) || ! strtotime($value)) {
+                    return;
+                }
+
+                $libur = [];
+                $cursor = Carbon::parse($mulai)->startOfDay();
+                $akhir = Carbon::parse($value)->startOfDay();
+
+                while ($cursor->lte($akhir)) {
+                    if (HariLibur::isHoliday($cursor)) {
+                        $libur[] = $cursor->translatedFormat('d M').' ('.HariLibur::all()[$cursor->format('Y-m-d')].')';
+                    }
+                    $cursor->addDay();
+                }
+
+                if ($libur !== []) {
+                    $fail('Rentang cuti tidak boleh mencakup tanggal merah: '.implode(', ', $libur).'. Pisahkan pengajuan sebelum dan sesudah tanggal tersebut.');
                 }
             }],
             'alasan' => ['required', 'string', 'min:5', 'max:1000'],

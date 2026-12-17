@@ -93,12 +93,13 @@ class BlockLeaveTest extends TestCase
         ]);
     }
 
-    public function test_block_leave_does_not_count_tanggal_merah(): void
+    public function test_block_leave_cannot_span_a_tanggal_merah_in_the_middle(): void
     {
-        // 21,22,23,24,(25 Natal),28 = 5 hari kerja
-        $this->ajukan('Block Leave', '2026-12-21', '2026-12-28')->assertSessionHasNoErrors();
+        // 21-28 Des mencakup 25 Des (Natal) di tengah rentang - rentang seperti ini kini ditolak total,
+        // bukan hanya tidak dihitung ke jumlah hari kerja.
+        $this->ajukan('Block Leave', '2026-12-21', '2026-12-28')->assertSessionHasErrors('tanggal_selesai');
 
-        $this->assertDatabaseHas('leave_requests', ['user_id' => $this->pegawai->id, 'jumlah_hari' => 5]);
+        $this->assertDatabaseMissing('leave_requests', ['user_id' => $this->pegawai->id]);
     }
 
     public function test_block_leave_with_fewer_than_five_work_days_is_rejected(): void
@@ -126,7 +127,8 @@ class BlockLeaveTest extends TestCase
     {
         $this->blockLeave('Pending');
 
-        $this->ajukan('Block Leave', '2026-12-21', '2026-12-28')->assertSessionHasErrors('jenis_absen');
+        // Rabu 16 - Selasa 22 Des: 16,17,18,21,22 = 5 hari kerja bersih tanpa tanggal merah, di tahun yang sama.
+        $this->ajukan('Block Leave', '2026-12-16', '2026-12-22')->assertSessionHasErrors('jenis_absen');
     }
 
     public function test_potong_cuti_requires_block_leave(): void

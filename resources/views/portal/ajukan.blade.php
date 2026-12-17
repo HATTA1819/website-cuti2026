@@ -479,6 +479,7 @@
         const potongCutiMin = @json($blockLeave && $blockLeave->status === 'Disetujui' ? $blockLeave->tanggal_selesai->copy()->addDay()->toDateString() : null);
         const ruleBlockLeave = document.getElementById('ruleBlockLeave');
         const rulePotongCuti = document.getElementById('rulePotongCuti');
+        let rangeHasHoliday = false;
 
         const checked = (name) => form.querySelector(`input[name="${name}"]:checked`);
         const absenValue = () => checked('jenis_absen')?.value;
@@ -602,6 +603,7 @@
         function calculateWorkDays() {
             const startVal = inputStart.value;
             const endVal = inputEnd.value;
+            rangeHasHoliday = false;
 
             if (!startVal || !endVal) {
                 display.className = 'days-info text-muted';
@@ -627,9 +629,16 @@
                 cur.setDate(cur.getDate() + 1);
             }
 
+            if (liburDalamRentang.length) {
+                rangeHasHoliday = true;
+                display.className = 'days-info text-danger';
+                display.innerHTML = `<i class="bi bi-exclamation-circle me-1"></i> Rentang cuti tidak boleh mencakup tanggal merah: <strong>${liburDalamRentang.join(', ')}</strong>. Pisahkan pengajuan sebelum dan sesudah tanggal tersebut.`;
+                return;
+            }
+
             if (count === 0) {
                 display.className = 'days-info text-warning';
-                display.innerHTML = '<i class="bi bi-exclamation-triangle me-1"></i> Rentang hanya berisi Sabtu/Minggu atau tanggal merah (0 hari kerja).';
+                display.innerHTML = '<i class="bi bi-exclamation-triangle me-1"></i> Rentang hanya berisi Sabtu/Minggu (0 hari kerja).';
                 return;
             }
 
@@ -695,6 +704,11 @@
             if (!checked('jenis_absen')) {
                 e.preventDefault();
                 alert('Lengkapi pilihan jenis, kategori, dan jenis absen terlebih dahulu.');
+                return;
+            }
+            if (rangeHasHoliday) {
+                e.preventDefault();
+                alert('Rentang cuti tidak boleh mencakup tanggal merah. Silakan pisahkan pengajuan sebelum dan sesudah tanggal tersebut.');
                 return;
             }
             if (!form.reportValidity()) {
