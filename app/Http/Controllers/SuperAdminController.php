@@ -161,7 +161,7 @@ class SuperAdminController extends Controller
     }
 
     /**
-     * Impor akun pegawai massal dari file CSV (kolom: NIP, Role, Nama, Password, Divisi, Kuota Cuti).
+     * Impor akun pegawai massal dari file CSV (kolom: NIP, Role, Nama, Password, Divisi, Jabatan, Kuota Cuti).
      */
     public function importUsers(Request $request, GoogleSheetsService $sheetsService): RedirectResponse
     {
@@ -188,6 +188,7 @@ class SuperAdminController extends Controller
             'name' => 'name',
             'password' => 'password',
             'divisi' => 'divisi',
+            'jabatan' => 'jabatan',
             'kuotacuti' => 'kuota_cuti',
         ];
 
@@ -251,6 +252,7 @@ class SuperAdminController extends Controller
                 'password' => Hash::make($password),
                 'role' => $role,
                 'divisi' => $data['divisi'] ?: null,
+                'jabatan' => $data['jabatan'] ?: null,
                 'kuota_cuti' => $kuotaCuti,
                 'cuti_terpakai' => 0,
                 'sisa_cuti' => $kuotaCuti,
@@ -285,8 +287,8 @@ class SuperAdminController extends Controller
             $handle = fopen('php://output', 'w');
             fprintf($handle, chr(0xEF).chr(0xBB).chr(0xBF));
 
-            fputcsv($handle, ['NIP', 'Role', 'Nama', 'Password', 'Divisi', 'Kuota Cuti']);
-            fputcsv($handle, ['PG100', 'pegawai', 'Contoh Nama Pegawai', 'password', 'Pelayanan Nasabah', '14']);
+            fputcsv($handle, ['NIP', 'Role', 'Nama', 'Password', 'Divisi', 'Jabatan', 'Kuota Cuti']);
+            fputcsv($handle, ['PG100', 'pegawai', 'Contoh Nama Pegawai', 'password', 'Pelayanan Nasabah', 'Teller', '14']);
 
             fclose($handle);
         }, 200, $headers);

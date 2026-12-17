@@ -34,7 +34,7 @@
                 </div>
                 <div class="modal-body">
                     <p class="small text-muted mb-3">
-                        Kolom yang dibutuhkan: <strong>NIP, Role, Nama, Password, Divisi, Kuota Cuti</strong>.
+                        Kolom yang dibutuhkan: <strong>NIP, Role, Nama, Password, Divisi, Jabatan, Kuota Cuti</strong>.
                         Role harus salah satu dari: pegawai, admin1, superadmin. NIP yang sudah terdaftar akan dilewati.
                     </p>
                     <a href="{{ route('superadmin.users.import_template') }}" class="small mb-3 d-inline-block">
