@@ -27,6 +27,11 @@ class SuperAdminController extends Controller
     {
         $role = $request->input('role', 'all');
         $search = $request->input('search');
+        $perPage = (int) $request->input('per_page', 20);
+
+        if (! in_array($perPage, [10, 20, 50, 100], true)) {
+            $perPage = 20;
+        }
 
         $query = User::orderBy('id', 'asc');
 
@@ -42,7 +47,7 @@ class SuperAdminController extends Controller
             });
         }
 
-        $users = $query->paginate(15)->withQueryString();
+        $users = $query->paginate($perPage)->withQueryString();
 
         $roleCounts = [
             'all' => User::count(),
@@ -51,7 +56,7 @@ class SuperAdminController extends Controller
             'superadmin' => User::where('role', 'superadmin')->count(),
         ];
 
-        return view('superadmin.users', compact('users', 'role', 'search', 'roleCounts'));
+        return view('superadmin.users', compact('users', 'role', 'search', 'perPage', 'roleCounts'));
     }
 
     public function createUser(Request $request, GoogleSheetsService $sheetsService): RedirectResponse

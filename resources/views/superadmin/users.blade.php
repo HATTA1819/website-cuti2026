@@ -88,12 +88,17 @@
             </div>
 
             <div class="col-12 col-md-4">
-                <form action="{{ route('superadmin.users') }}" method="GET">
+                <form action="{{ route('superadmin.users') }}" method="GET" class="d-flex gap-2">
                     <input type="hidden" name="role" value="{{ $role }}">
                     <div class="input-group input-group-sm">
                         <input type="text" name="search" class="form-control" placeholder="Cari nama, NIP..." value="{{ $search }}">
                         <button class="btn btn-outline-secondary" type="submit"><i class="bi bi-search"></i></button>
                     </div>
+                    <select name="per_page" class="form-select form-select-sm w-auto" onchange="this.form.submit()">
+                        @foreach([10, 20, 50, 100] as $option)
+                            <option value="{{ $option }}" {{ $perPage === $option ? 'selected' : '' }}>{{ $option }} data</option>
+                        @endforeach
+                    </select>
                 </form>
             </div>
         </div>
