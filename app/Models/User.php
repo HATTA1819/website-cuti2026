@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Database\Factories\UserFactory;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -48,6 +49,26 @@ class User extends Authenticatable
     public function leaveRequests(): HasMany
     {
         return $this->hasMany(LeaveRequest::class);
+    }
+
+    /**
+     * Urutkan pengguna berdasarkan hierarki role/jabatan:
+     * Super Admin → Admin → Supervisor (jabatan mengandung Supervisor/SPV) → Pegawai lainnya.
+     */
+    public function scopeOrderByHierarchy(Builder $query): Builder
+    {
+        return $query
+            ->orderByRaw("
+                CASE
+                    WHEN role = 'superadmin' THEN 1
+                    WHEN role = 'admin1' THEN 2
+                    WHEN role = 'supervisor'
+                      OR LOWER(COALESCE(jabatan, '')) LIKE '%supervisor%'
+                      OR LOWER(COALESCE(jabatan, '')) LIKE '%spv%' THEN 3
+                    ELSE 4
+                END ASC
+            ")
+            ->orderBy('id', 'asc');
     }
 
     public function isSuperAdmin(): bool

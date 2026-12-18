@@ -33,7 +33,7 @@ class SuperAdminController extends Controller
             $perPage = 20;
         }
 
-        $query = User::orderBy('id', 'asc');
+        $query = User::orderByHierarchy();
 
         if ($role !== 'all' && in_array($role, ['pegawai', 'admin1', 'superadmin'], true)) {
             $query->where('role', $role);

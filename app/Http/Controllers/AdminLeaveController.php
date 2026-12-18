@@ -202,7 +202,7 @@ class AdminLeaveController extends Controller
         $query = User::withCount([
             'leaveRequests as total_cuti' => fn ($q) => $q->where('status', 'Disetujui'),
             'leaveRequests as pending_cuti' => fn ($q) => $q->where('status', 'Pending'),
-        ])->orderBy('id', 'asc');
+        ])->orderByHierarchy();
 
         if ($search) {
             $query->where(function ($q) use ($search) {
